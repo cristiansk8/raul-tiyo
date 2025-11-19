@@ -36,8 +36,13 @@ export default function ProductPage(props: Props) {
         const data = await res.json();
         if (data.user?.phone) {
           // SOLUCIÓN: Eliminar todos los espacios del número de teléfono.
-          const cleanedPhone = data.user.phone.replace(/\s/g, '');
-          setUserPhone(cleanedPhone);
+          let finalPhone = data.user.phone.replace(/\s/g, '');
+          // Asegurarse de que el número tenga el código de país de Colombia (57)
+          if (!finalPhone.startsWith('57')) {
+            finalPhone = '57' + finalPhone;
+          }
+          console.log("Número de WhatsApp final:", finalPhone); // Para depuración
+          setUserPhone(finalPhone);
         }
       } catch (error) {
         console.error('Error loading page data:', error);
